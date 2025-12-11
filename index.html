@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تجديد الهوية الوطنية</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            /* Absher Green Theme */
+            background: linear-gradient(135deg, #00594C 0%, #00B09B 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+        }
+        
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 10px;
+            color: #555;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+        
+        input[type="file"] {
+            width: 100%;
+            padding: 15px;
+            border: 2px dashed #00594C; /* Primary Green */
+            border-radius: 10px;
+            background: #f8f9ff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        input[type="file"]:hover {
+            border-color: #00B09B; /* Secondary Green */
+            background: #f0f1ff;
+        }
+        
+        button {
+            width: 100%;
+            padding: 15px;
+            /* Absher Green Gradient */
+            background: linear-gradient(135deg, #00594C 0%, #00B09B 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 89, 76, 0.4); /* Shadow based on Primary Green */
+        }
+        
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .result.rejected {
+            background: #ffe6e6;
+            border: 2px solid #ff4444;
+        }
+        
+        .result.error {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+        }
+        
+        .result h2 {
+            color: #d32f2f;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        
+        .result ul {
+            list-style: none;
+            text-align: right;
+        }
+        
+        .result li {
+            background: white;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .result li:before {
+            content: "✗ ";
+            color: #d32f2f;
+            font-weight: bold;
+            margin-left: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>تجديد الهوية الوطنية</h1>
+        
+        <form method="POST" action="/upload" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="image">اختر صورة شخصية:</label>
+                <input type="file" id="image" name="image" accept="image/jpeg,image/png" required>
+            </div>
+            
+            <button type="submit">تحليل جودة الصورة</button>
+        </form>
+        
+        {% if result == 'rejected' %}
+        <div class="result rejected">
+            <h2>التحليل: مرفوض!</h2>
+            <ul>
+                {% for reason in reasons %}
+                <li>{{ reason }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% elif result == 'error' %}
+        <div class="result error">
+            <h2>خطأ!</h2>
+            <ul>
+                {% for reason in reasons %}
+                <li>{{ reason }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
